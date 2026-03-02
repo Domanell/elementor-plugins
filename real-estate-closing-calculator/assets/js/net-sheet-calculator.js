@@ -143,7 +143,12 @@
 	};
 
 	// Initialize calculator when Elementor is ready
-	$(window).on('elementor/frontend/init', () => {
+	if (typeof elementorFrontend !== 'undefined' && elementorFrontend.hooks) {
+		// Already initialized in edit mode
 		elementorFrontend.hooks.addAction('frontend/element_ready/net_sheet_calculator_widget.default', ($calculator) => init($calculator));
-	});
+	} else {
+		$(window).on('elementor/frontend/init', () => {
+			elementorFrontend.hooks.addAction('frontend/element_ready/net_sheet_calculator_widget.default', ($calculator) => init($calculator));
+		});
+	}
 })(jQuery);
