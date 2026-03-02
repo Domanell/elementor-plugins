@@ -134,7 +134,6 @@
 		try {
 			const emailTemplate = 'net-sheet-template';
 			const calculator = new NSCCalculator($calculator, pdfConfig, emailTemplate);
-
 			// Perform initial calculation
 			calculator.calculate();
 		} catch (error) {
@@ -144,9 +143,12 @@
 
 	// Initialize calculator when Elementor is ready
 	if (typeof elementorFrontend !== 'undefined' && elementorFrontend.hooks) {
-		// Already initialized in edit mode
-		elementorFrontend.hooks.addAction('frontend/element_ready/net_sheet_calculator_widget.default', ($calculator) => init($calculator));
+		// If script was loaded after Elementor initialization, manually initialize already rendered widgets
+		$('.elementor-widget-net_sheet_calculator_widget').each(function () {
+			init($(this));
+		});
 	} else {
+		// Standard approach: wait for Elementor frontend initialization
 		$(window).on('elementor/frontend/init', () => {
 			elementorFrontend.hooks.addAction('frontend/element_ready/net_sheet_calculator_widget.default', ($calculator) => init($calculator));
 		});

@@ -140,11 +140,15 @@
 			console.error('BCCalculator initialization failed:', error);
 		}
 	};
+
 	// Initialize calculator when Elementor is ready
 	if (typeof elementorFrontend !== 'undefined' && elementorFrontend.hooks) {
-		// Already initialized in edit mode
-		elementorFrontend.hooks.addAction('frontend/element_ready/buyer_cash_to_close_widget.default', ($calculator) => init($calculator));
+		// If script was loaded after Elementor initialization, manually initialize already rendered widgets
+		$('.elementor-widget-buyer_cash_to_close_widget').each(function () {
+			init($(this));
+		});
 	} else {
+		// Standard approach: wait for Elementor frontend initialization
 		$(window).on('elementor/frontend/init', () => {
 			elementorFrontend.hooks.addAction('frontend/element_ready/buyer_cash_to_close_widget.default', ($calculator) => init($calculator));
 		});
